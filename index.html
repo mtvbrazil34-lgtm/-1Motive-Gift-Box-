@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneMotive Gift Box</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to bottom, #1a1a1d, #4e4e50, #6f2232);
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 { color: #ffcc00; margin-bottom: 15px; }
+    select, input {
+        padding: 10px;
+        margin: 10px 0;
+        font-size: 16px;
+        border-radius: 5px;
+        border: none;
+    }
+    button {
+        background: #ff5722;
+        border: none;
+        color: white;
+        padding: 15px 25px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    button:hover { background: #ff784e; }
+    #result { margin-top: 30px; font-size: 22px; font-weight: bold; color: #00ffcc; white-space: pre-line; }
+</style>
+</head>
+<body>
+
+<h1>🎁 OneMotive Gift Box 🎁</h1>
+<p>Put something in your wish list, then open the gift box! Can you get the ultra rare items? 😎</p>
+
+<label>What do you wish for?</label><br>
+<select id="wishItem">
+    <option value="100 Diamonds">💎 100 Diamonds</option>
+    <option value="300 Diamonds">💎 300 Diamonds</option>
+    <option value="500 Diamonds">💎 500 Diamonds</option>
+    <option value="Elite Pass Reward">🏆 Elite Pass Reward</option>
+    <option value="Join Motive Guild">🔥 Join Motive Guild</option>
+    <option value="Follow Back TikTok">📱 Follow Back on TikTok</option>
+</select>
+
+<br><br>
+<button onclick="openGiftBox()">Open OneMotive Gift Box</button>
+<div id="result"></div>
+
+<script>
+function openGiftBox() {
+    const wish = document.getElementById('wishItem').value;
+    const resultDiv = document.getElementById('result');
+    const chance = Math.random();
+
+    // Define item-specific funny messages
+    const failMessages = {
+        "500 Diamonds": [
+            "😂 Try again! 500 Diamonds slipped away!",
+            "💨 Not today! 500 Diamonds vanished!",
+            "🌀 Whoops! No 500 Diamonds this time!",
+            "😅 Close, but no 500 Diamonds!",
+            "🎈 The 500 Diamonds floated away!"
+        ],
+        "300 Diamonds": [
+            "😢 300 Diamonds are hiding from you!",
+            "💨 Almost got 300 Diamonds, but nope!",
+            "🕹️ 300 Diamonds says 'not today!'",
+            "🎈 300 Diamonds ran away!",
+            "😂 300 Diamonds slipped through your fingers!"
+        ],
+        "100 Diamonds": [
+            "💎 Lucky! You got 100 Diamonds!",
+            "😂 Nope! 100 Diamonds got scared and ran!",
+            "💨 100 Diamonds almost yours... try again!",
+            "😅 The box played tricks! No 100 Diamonds yet!",
+            "🌀 100 Diamonds disappeared mysteriously!"
+        ],
+        "Join Motive Guild": [
+            "😢 Sorry, you didn't get to join the Guild. Try again!",
+            "😂 Guild entrance denied! Better luck next time!",
+            "💨 The Guild says 'Not today!'",
+            "🕹️ Try again, the Guild is full!",
+            "🎈 Guild rejected you! Keep trying!"
+        ],
+        "Follow Back TikTok": [
+            "😢 Sorry, no follow back this time! Try again!",
+            "😂 TikTok follow denied! Better luck next time!",
+            "💨 The follow back slipped away!",
+            "🕹️ TikTok says 'Not today!'",
+            "🎈 Follow back didn’t happen! Keep trying!"
+        ],
+        "Elite Pass Reward": [
+            "🏆 Elite Pass? Nope! Try again!",
+            "💨 No Elite Pass today!",
+            "😂 Elite Pass ran away!",
+            "🕹️ The box hides the Elite Pass!",
+            "🎈 Elite Pass is out of reach!"
+        ]
+    };
+
+    let outcome = "";
+
+    // Determine win/fail based on chance
+    if (wish === "500 Diamonds") {
+        outcome = failMessages[wish][Math.floor(Math.random() * failMessages[wish].length)];
+    } 
+    else if (wish === "300 Diamonds") {
+        outcome = failMessages[wish][Math.floor(Math.random() * failMessages[wish].length)];
+    } 
+    else if (wish === "100 Diamonds") {
+        outcome = (chance < 0.01) ? "💎 Congratulations! You got 100 Diamonds!" : failMessages[wish][Math.floor(Math.random() * failMessages[wish].length)];
+    } 
+    else if (wish === "Join Motive Guild") {
+        outcome = (chance < 0.02) ? "🔥 Congrats! You joined the MOTIVE Guild!" : failMessages[wish][Math.floor(Math.random() * failMessages[wish].length)];
+    } 
+    else if (wish === "Follow Back TikTok") {
+        outcome = (chance < 0.01) ? "📱 You got a follow back on TikTok!" : failMessages[wish][Math.floor(Math.random() * failMessages[wish].length)];
+    } 
+    else if (wish === "Elite Pass Reward") {
+        outcome = failMessages[wish][Math.floor(Math.random() * failMessages[wish].length)];
+    }
+
+    // Suspense effect
+    resultDiv.innerText = "Opening gift box...";
+    setTimeout(() => { resultDiv.innerText = outcome; }, 1000);
+}
+</script>
+
+</body>
+</html>
